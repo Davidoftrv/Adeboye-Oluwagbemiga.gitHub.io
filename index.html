@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adeboye Oluwagbemiga Kolawole — Engineer · Inventor · Creator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #070B14;
+      --bg-2:      #0D1426;
+      --surface:   #111D35;
+      --surface-2: #192847;
+      --teal:      #00E5C8;
+      --teal-dim:  #00B89E;
+      --teal-glow: rgba(0,229,200,.15);
+      --gold:      #F0B429;
+      --gold-dim:  #C8962A;
+      --gold-glow: rgba(240,180,41,.12);
+      --white:     #F2EEE8;
+      --text:      #B8C4D8;
+      --muted:     #5A6A88;
+      --border:    rgba(255,255,255,.06);
+      --border-2:  rgba(0,229,200,.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; cursor: none; }
+
+    /* CURSOR */
+    .cursor { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%,-50%); box-shadow: 0 0 16px var(--teal); transition: transform .15s; }
+    .cursor-ring { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(0,229,200,.35); position: fixed; z-index: 9998; pointer-events: none; transform: translate(-50%,-50%); }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 6%; background: rgba(7,11,20,.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--white); text-decoration: none; }
+    .nav-logo span { color: var(--teal); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta { padding: .5rem 1.25rem; border: 1.5px solid var(--teal) !important; border-radius: 3px; color: var(--teal) !important; transition: background .2s, color .2s !important; }
+    .nav-cta:hover { background: var(--teal) !important; color: var(--bg) !important; }
+
+    /* HERO */
+    #hero { min-height: 100vh; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 0 6%; padding-top: 5rem; }
+    .orb1 { position: absolute; width: 650px; height: 650px; border-radius: 50%; background: radial-gradient(circle, rgba(0,229,200,.1) 0%, transparent 70%); top: -150px; right: -150px; pointer-events: none; animation: fl1 9s ease-in-out infinite; }
+    .orb2 { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(240,180,41,.07) 0%, transparent 70%); bottom: -80px; left: -120px; pointer-events: none; animation: fl2 11s ease-in-out infinite; }
+    @keyframes fl1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-25px,25px)} }
+    @keyframes fl2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(25px,-18px)} }
+    .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; }
+    .hero-label { display: inline-flex; align-items: center; gap: .6rem; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.75rem; }
+    .hero-label::before { content: ''; width: 28px; height: 1.5px; background: var(--teal); }
+    .hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 5.2vw, 4.6rem); line-height: 1.0; color: var(--white); margin-bottom: 1.25rem; letter-spacing: -.02em; }
+    .hero-name .ln { display: block; overflow: hidden; }
+    .hero-name .ln span { display: block; transform: translateY(100%); animation: sup .85s cubic-bezier(.16,1,.3,1) forwards; }
+    .hero-name .ln:nth-child(1) span { animation-delay: .1s; }
+    .hero-name .ln:nth-child(2) span { animation-delay: .22s; }
+    .hero-name .ln:nth-child(3) span { animation-delay: .34s; color: var(--teal); }
+    @keyframes sup { to { transform: translateY(0); } }
+    .hero-tagline { font-size: .98rem; line-height: 1.82; color: var(--text); max-width: 460px; font-weight: 300; margin-bottom: 2.5rem; opacity: 0; animation: fi .8s .65s ease forwards; }
+    @keyframes fi { to { opacity: 1; } }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fi .8s .8s ease forwards; }
+    .btn-teal { display: inline-flex; align-items: center; gap: .5rem; background: var(--teal); color: var(--bg); padding: .9rem 2rem; border-radius: 4px; font-family: 'Syne', sans-serif; font-size: .84rem; font-weight: 700; letter-spacing: .05em; text-decoration: none; border: none; cursor: none; transition: transform .2s, box-shadow .2s; box-shadow: 0 0 28px rgba(0,229,200,.22); }
+    .btn-teal:hover { transform: translateY(-3px); box-shadow: 0 0 48px rgba(0,229,200,.38); }
+    .btn-outline { display: inline-flex; align-items: center; gap: .5rem; background: transparent; color: var(--white); padding: .9rem 2rem; border-radius: 4px; font-family: 'Syne', sans-serif; font-size: .84rem; font-weight: 600; letter-spacing: .05em; text-decoration: none; cursor: none; border: 1.5px solid rgba(255,255,255,.14); transition: border-color .2s, background .2s; }
+    .btn-outline:hover { border-color: var(--teal); background: rgba(0,229,200,.05); }
+    .hero-right { opacity: 0; animation: fi .8s .5s ease forwards; }
+    .hsg { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .hsc { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; position: relative; overflow: hidden; transition: border-color .3s, transform .3s; }
+    .hsc::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--teal), transparent); opacity: 0; transition: opacity .3s; }
+    .hsc:hover { border-color: var(--border-2); transform: translateY(-4px); }
+    .hsc:hover::after { opacity: 1; }
+    .hsc.w2 { grid-column: 1/-1; }
+    .hsc .sv { font-family: 'Syne', sans-serif; font-size: 1.9rem; font-weight: 800; color: var(--teal); line-height: 1; margin-bottom: .35rem; }
+    .hsc .sl { font-size: .78rem; color: var(--muted); line-height: 1.55; }
+    .hsc .si { font-size: 1.2rem; margin-bottom: .5rem; display: block; }
+    .hsc.gc .sv { color: var(--gold); }
+    .hsc.gc::after { background: linear-gradient(90deg, var(--gold), transparent); }
+
+    /* MARQUEE */
+    .mq { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-2); overflow: hidden; padding: .9rem 0; margin-top: 5rem; position: relative; z-index: 2; }
+    .mq-track { display: flex; gap: 2.5rem; width: max-content; animation: mqa 28s linear infinite; }
+    .mq-track span { font-family: 'Syne', sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .mq-track span.t { color: var(--teal); }
+    .mq-track span.g { color: var(--gold); }
+    @keyframes mqa { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* SHARED */
+    section { padding: 7rem 6%; position: relative; }
+    .stag { display: inline-flex; align-items: center; gap: .6rem; font-size: .67rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: .8rem; }
+    .stag::before { content: ''; width: 20px; height: 1.5px; background: var(--teal); }
+    .stitle { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.2vw, 2.85rem); color: var(--white); line-height: 1.1; margin-bottom: 1rem; letter-spacing: -.02em; }
+    .ssub { font-size: .97rem; line-height: 1.85; color: var(--text); font-weight: 300; max-width: 520px; }
+    hr.dv { border: none; border-top: 1px solid var(--border); margin: 0; }
+    .chip { font-size: .7rem; font-weight: 500; padding: .28rem .8rem; border-radius: 100px; border: 1px solid var(--border); color: var(--muted); background: var(--surface); transition: border-color .2s, color .2s; }
+    .chip:hover { border-color: var(--teal); color: var(--teal); }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .tool { font-size: .68rem; font-weight: 500; padding: .22rem .6rem; border-radius: 3px; background: rgba(255,255,255,.03); color: var(--muted); border: 1px solid var(--border); }
+
+    /* ABOUT */
+    #about { background: var(--bg-2); }
+    .about-g { display: grid; grid-template-columns: 1fr 1.65fr; gap: 6rem; align-items: start; margin-top: 3.5rem; }
+    .portrait { width: 100%; aspect-ratio: 3/4; border-radius: 12px; background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); border: 1px solid var(--border-2); display: flex; align-items: center; justify-content: center; font-size: 6rem; position: relative; overflow: hidden; }
+    .portrait::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,229,200,.04), transparent); }
+    .pdeco { position: absolute; bottom: -16px; right: -16px; width: 110px; height: 110px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; z-index: 2; padding: .9rem; }
+    .pdeco .dv { font-family: 'Syne',sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--gold); }
+    .pdeco .dl { font-size: .6rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); text-align: center; }
+    .about-text p { font-size: .97rem; line-height: 1.9; color: var(--text); font-weight: 300; margin-bottom: 1.2rem; }
+    .about-text p strong { color: var(--white); font-weight: 600; }
+    .about-text p em { color: var(--teal); font-style: normal; font-weight: 500; }
+    .roles { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 2rem; }
+    .rc { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; transition: border-color .25s, transform .25s; }
+    .rc:hover { border-color: var(--border-2); transform: translateY(-3px); }
+    .rc .ri { font-size: 1rem; margin-bottom: .5rem; }
+    .rc .rt { font-size: .86rem; font-weight: 600; color: var(--white); margin-bottom: .15rem; }
+    .rc .rs { font-size: .76rem; color: var(--muted); line-height: 1.4; }
+
+    /* HYBRIDRY */
+    #hybridry { background: var(--bg); overflow: hidden; }
+    #hybridry::before { content: ''; position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(0,229,200,.05) 0%, transparent 60%); pointer-events: none; }
+    .hyd-g { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6rem; align-items: center; }
+    .hyd-feats { margin-top: 2.5rem; display: flex; flex-direction: column; }
+    .hf { display: flex; gap: 1.25rem; padding: 1.4rem 0; border-bottom: 1px solid var(--border); position: relative; }
+    .hf::before { content: ''; position: absolute; left: -1.5rem; top: 0; bottom: 0; width: 2px; background: var(--teal); transform: scaleY(0); transform-origin: top; transition: transform .3s; }
+    .hf:hover::before { transform: scaleY(1); }
+    .hf:last-child { border-bottom: none; }
+    .hfi { width: 42px; height: 42px; border-radius: 8px; flex-shrink: 0; background: var(--teal-glow); border: 1px solid var(--border-2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .hfc h4 { font-size: .9rem; font-weight: 600; color: var(--white); margin-bottom: .28rem; }
+    .hfc p { font-size: .83rem; line-height: 1.65; color: var(--text); font-weight: 300; }
+    .award { display: inline-flex; align-items: center; gap: .7rem; background: var(--gold-glow); border: 1px solid rgba(240,180,41,.28); color: var(--gold); border-radius: 6px; padding: .7rem 1.2rem; font-size: .8rem; font-weight: 600; margin-top: 1.75rem; letter-spacing: .03em; }
+    .hyd-m { display: flex; flex-direction: column; gap: 1rem; }
+    .mb { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.8rem; position: relative; overflow: hidden; transition: border-color .3s; }
+    .mb:hover { border-color: var(--border-2); }
+    .mb::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--teal), transparent); }
+    .mb .mv { font-family: 'Syne', sans-serif; font-size: 2.6rem; font-weight: 800; color: var(--teal); line-height: 1; margin-bottom: .4rem; }
+    .mb .ml { font-size: .8rem; color: var(--muted); line-height: 1.55; }
+    .mr { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .ms { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem; transition: border-color .3s; }
+    .ms:hover { border-color: var(--border-2); }
+    .ms .mv { font-family: 'Syne',sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--gold); margin-bottom: .28rem; }
+    .ms .ml { font-size: .76rem; color: var(--muted); line-height: 1.4; }
+    .sdgw { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem; }
+    .sdgw p { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .7rem; }
+    .sdgbs { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .sdgb { font-size: .68rem; font-weight: 600; padding: .28rem .65rem; border-radius: 3px; background: rgba(0,229,200,.07); color: var(--teal); border: 1px solid rgba(0,229,200,.18); }
+
+    /* ENGINEERING */
+    #engineering { background: var(--bg-2); }
+    .eng-g { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; margin-top: 3.5rem; }
+    .ec { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 2rem; position: relative; overflow: hidden; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .ec::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--teal), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform .4s ease; }
+    .ec:hover::before { transform: scaleX(1); }
+    .ec:hover { border-color: var(--border-2); transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,.45); }
+    .ec .ei { font-size: 1.9rem; margin-bottom: 1.2rem; }
+    .ec h3 { font-family: 'Syne',sans-serif; font-size: 1.02rem; font-weight: 700; color: var(--white); margin-bottom: .55rem; }
+    .ec p { font-size: .84rem; line-height: 1.75; color: var(--text); font-weight: 300; }
+    .ec .et { display: flex; flex-wrap: wrap; gap: .38rem; margin-top: 1.2rem; }
+
+    /* EXPERIENCE */
+    #experience { background: var(--bg); }
+    .exp-g { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 3.5rem; }
+    .tl { display: flex; flex-direction: column; }
+    .tli { display: flex; gap: 1.4rem; padding-bottom: 2.5rem; }
+    .tll { display: flex; flex-direction: column; align-items: center; }
+    .tld { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; background: var(--bg); border: 2px solid var(--teal); box-shadow: 0 0 10px rgba(0,229,200,.35); z-index: 1; }
+    .tld.g { border-color: var(--gold); box-shadow: 0 0 10px rgba(240,180,41,.35); }
+    .tlln { width: 1.5px; flex: 1; background: linear-gradient(to bottom, rgba(0,229,200,.3), transparent); margin-top: 4px; }
+    .tli:last-child .tlln { display: none; }
+    .tl-d { font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: .3rem; }
+    .tl-d.g { color: var(--gold); }
+    .tl-c { font-family: 'Syne',sans-serif; font-size: .98rem; font-weight: 700; color: var(--white); margin-bottom: .12rem; }
+    .tl-r { font-size: .78rem; color: var(--muted); font-style: italic; margin-bottom: .55rem; }
+    .tl-p { font-size: .84rem; line-height: 1.72; color: var(--text); font-weight: 300; }
+    .tl-tt { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .6rem; }
+    .edu-cs { display: flex; flex-direction: column; gap: 1rem; }
+    .edu-c { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; transition: border-color .3s; }
+    .edu-c:hover { border-color: var(--border-2); }
+    .edu-y { font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: .38rem; }
+    .edu-t { font-family: 'Syne',sans-serif; font-size: .96rem; font-weight: 700; color: var(--white); margin-bottom: .22rem; }
+    .edu-p { font-size: .8rem; color: var(--muted); line-height: 1.45; }
+    .cvbtn { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.5rem; background: transparent; color: var(--teal); border: 1.5px solid var(--teal); border-radius: 4px; padding: .85rem 1.75rem; font-family: 'Syne',sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-decoration: none; cursor: none; transition: background .2s, color .2s, box-shadow .2s; }
+    .cvbtn:hover { background: var(--teal); color: var(--bg); box-shadow: 0 0 28px rgba(0,229,200,.22); }
+
+    /* PHOTOGRAPHY */
+    #photography { background: var(--bg-2); }
+    .photo-g { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3.5rem; }
+    .pg { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; gap: .75rem; }
+    .pt { border-radius: 8px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 2.8rem; transition: border-color .3s, transform .3s; position: relative; overflow: hidden; }
+    .pt::after { content: ''; position: absolute; inset: 0; background: rgba(0,229,200,.06); display: flex; align-items: center; justify-content: center; font-family: 'Syne',sans-serif; font-size: .8rem; font-weight: 700; color: var(--teal); opacity: 0; transition: opacity .3s; }
+    .pt:hover { border-color: var(--border-2); transform: scale(1.02); }
+    .pt:hover img { transform: scale(1.08); }
+    .pt.t { grid-row: 1/3; }
+    .photo-copy p { font-size: .96rem; line-height: 1.9; color: var(--text); font-weight: 300; margin-bottom: 1rem; }
+    .photo-copy p strong { color: var(--white); font-weight: 500; }
+
+    /* CONTACT */
+    #contact { background: var(--bg); text-align: center; overflow: hidden; }
+    #contact::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(0,229,200,.06) 0%, transparent 60%); pointer-events: none; }
+    .ci { max-width: 640px; margin: 0 auto; position: relative; z-index: 2; }
+    .c-em { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.2rem, 2.5vw, 2rem); color: var(--white); text-decoration: none; display: block; margin-bottom: 2.5rem; transition: color .2s; letter-spacing: -.01em; }
+    .c-em:hover { color: var(--teal); }
+    .c-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 3rem; }
+    .c-lk { display: flex; align-items: center; gap: .6rem; padding: .85rem 1.5rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); text-decoration: none; color: var(--text); font-size: .84rem; font-weight: 500; transition: border-color .2s, color .2s, transform .2s; cursor: none; }
+    .c-lk:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-3px); }
+    .c-note { font-size: .78rem; color: var(--muted); font-style: italic; }
+
+    /* FOOTER */
+    footer { background: var(--bg-2); border-top: 1px solid var(--border); padding: 1.75rem 6%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .fl { font-family: 'Syne',sans-serif; font-weight: 800; font-size: .95rem; color: var(--white); }
+    .fl span { color: var(--teal); }
+    .fr { font-size: .74rem; color: var(--muted); }
+
+    /* SCROLL REVEAL */
+    .rv { opacity: 0; transform: translateY(30px); transition: opacity .72s ease, transform .72s ease; }
+    .rvl { opacity: 0; transform: translateX(-30px); transition: opacity .72s ease, transform .72s ease; }
+    .rvr { opacity: 0; transform: translateX(30px); transition: opacity .72s ease, transform .72s ease; }
+    .rv.on, .rvl.on, .rvr.on { opacity: 1; transform: none; }
+
+    /* PORTFOLIO */
+    #portfolio { background: var(--bg-2); }
+    .pf-filters { display: flex; gap: .6rem; flex-wrap: wrap; margin: 2.5rem 0 3rem; }
+    .pf-btn { font-family: 'Syne', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .55rem 1.3rem; border-radius: 100px; border: 1.5px solid var(--border); background: transparent; color: var(--muted); cursor: none; transition: all .2s; }
+    .pf-btn:hover, .pf-btn.active { border-color: var(--teal); color: var(--teal); background: var(--teal-glow); }
+    .pf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .pf-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; position: relative; transition: border-color .3s, transform .3s, box-shadow .3s; cursor: none; }
+    .pf-card:hover { border-color: var(--border-2); transform: translateY(-7px); box-shadow: 0 28px 70px rgba(0,0,0,.5); }
+    .pf-card:hover .pf-thumb img { transform: scale(1.06); }
+    .pf-thumb img { width:100%; height:100%; object-fit:cover; transition: transform .5s ease; }
+    .pf-card[data-cat="featured"] { grid-column: span 2; }
+    .pf-thumb { width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; position: relative; overflow: hidden; }
+    .pf-card[data-cat="featured"] .pf-thumb { aspect-ratio: 21/9; font-size: 5rem; }
+    .pf-thumb-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(7,11,20,.9) 100%); }
+    .pf-body { padding: 1.5rem; }
+    .pf-cat-tag { font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: .5rem; display: block; }
+    .pf-card[data-cat="design"] .pf-cat-tag { color: var(--gold); }
+    .pf-card[data-cat="photography"] .pf-cat-tag { color: #C084FC; }
+    .pf-card[data-cat="competition"] .pf-cat-tag { color: var(--gold); }
+    .pf-title { font-family: 'Syne', sans-serif; font-size: 1.02rem; font-weight: 700; color: var(--white); margin-bottom: .4rem; line-height: 1.3; }
+    .pf-desc { font-size: .82rem; line-height: 1.7; color: var(--text); font-weight: 300; }
+    .pf-tags { display: flex; flex-wrap: wrap; gap: .38rem; margin-top: 1rem; }
+    .pf-card .pf-hover-arrow { position: absolute; top: 1.1rem; right: 1.1rem; width: 34px; height: 34px; border-radius: 50%; background: var(--teal-glow); border: 1px solid var(--border-2); display: flex; align-items: center; justify-content: center; font-size: .9rem; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+    .pf-card:hover .pf-hover-arrow { opacity: 1; transform: translateY(0); }
+    .pf-card.hidden { display: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .pf-grid { grid-template-columns: 1fr 1fr; }
+      .pf-card[data-cat="featured"] { grid-column: span 2; }
+    }
+    @media (max-width: 580px) {
+      .pf-grid { grid-template-columns: 1fr; }
+      .pf-card[data-cat="featured"] { grid-column: span 1; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-inner, .about-g, .hyd-g, .exp-g, .photo-g { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-right { display: none; }
+      .eng-g { grid-template-columns: 1fr 1fr; }
+      .roles { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .eng-g { grid-template-columns: 1fr; }
+      .mr { grid-template-columns: 1fr; }
+      section { padding: 5rem 5%; }
+      nav .nav-links li:not(:last-child) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">AOK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#hybridry">HybriDry</a></li>
+    <li><a href="#engineering">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#photography">Photography</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb1"></div>
+  <div class="orb2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label">Agricultural Engineer · Inventor · Creator</div>
+      <h1 class="hero-name">
+        <span class="ln"><span>Adeboye</span></span>
+        <span class="ln"><span>Oluwagbemiga</span></span>
+        <span class="ln"><span>Kolawole</span></span>
+      </h1>
+      <p class="hero-tagline">
+        Fifth-year Agricultural &amp; Bio-Resources Engineering student at FUNAAB — inventor of <strong style="color:var(--white)">HybriDry</strong>, Team Lead of ECOSYNERGY, and Stanford GSC Global Finalist building clean energy solutions for Nigerian smallholder farmers.
+      </p>
+      <div class="hero-ctas">
+        <a href="#hybridry" class="btn-teal">Explore HybriDry ↗</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hsg">
+        <div class="hsc gc w2">
+          <span class="si">🏆</span>
+          <div class="sv">Stanford GSC</div>
+          <div class="sl">Global Sustainability Challenge · Global Finale Finalist · Munich, April 2026</div>
+        </div>
+        <div class="hsc">
+          <span class="si">☀️</span>
+          <div class="sv">Solar + Biogas</div>
+          <div class="sl">Hybrid clean energy drying system</div>
+        </div>
+        <div class="hsc">
+          <span class="si">🌍</span>
+          <div class="sv">SDG 7,9,12,13</div>
+          <div class="sl">UN Goals championed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- MARQUEE -->
+  <div class="mq">
+    <div class="mq-track">
+      <span>Agricultural Engineer</span><span class="t">·</span><span>HybriDry Inventor</span><span class="t">·</span><span class="g">Stanford GSC Finalist</span><span class="t">·</span><span>ECOSYNERGY Team Lead</span><span class="t">·</span><span>AutoCAD · Revit · Arduino</span><span class="t">·</span><span>Lifestyle Photographer</span><span class="t">·</span><span>CleanNation Foundation</span><span class="t">·</span><span>FUNAAB · Abeokuta · Nigeria</span><span class="t">·</span><span>Agricultural Engineer</span><span class="t">·</span><span>HybriDry Inventor</span><span class="t">·</span><span class="g">Stanford GSC Finalist</span><span class="t">·</span><span>ECOSYNERGY Team Lead</span><span class="t">·</span><span>AutoCAD · Revit · Arduino</span><span class="t">·</span><span>Lifestyle Photographer</span><span class="t">·</span><span>CleanNation Foundation</span><span class="t">·</span><span>FUNAAB · Abeokuta · Nigeria</span><span class="t">·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-g">
+    <div class="rvl">
+      <div style="position:relative;">
+        <div class="portrait" style="font-size:0;padding:0;">
+          <img src="ECO_26-43.jpg" alt="Adeboye Oluwagbemiga" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:12px;"/>
+          <div class="pdeco"><div class="dv">5th</div><div class="dl">Year at FUNAAB</div></div>
+        </div>
+      </div>
+      <div class="chips" style="margin-top:3rem;">
+        <span class="chip">FUNAAB, Abeokuta</span><span class="chip">Agricultural Eng.</span><span class="chip">Bio-Resources</span><span class="chip">Steel Fabrication</span><span class="chip">Arduino</span><span class="chip">AutoCAD</span><span class="chip">Revit</span><span class="chip">3ds Max</span><span class="chip">SketchUp</span><span class="chip">Photoshop</span><span class="chip">Photography</span><span class="chip">Clean Energy</span>
+      </div>
+    </div>
+    <div class="about-text rvr">
+      <p class="stag">About Me</p>
+      <h2 class="stitle">Building technology<br>that works for the<br>people who need it most</h2>
+      <p>I'm an <strong>Agricultural &amp; Bio-Resources Engineering</strong> student at the Federal University of Agriculture, Abeokuta (FUNAAB), Nigeria — in my fifth year and on a mission to solve real problems at the intersection of food, energy, and technology.</p>
+      <p>As <strong>Team Lead of ECOSYNERGY</strong>, I invented <em>HybriDry</em> — a solar-biogas hybrid, Arduino-automated crop drying system designed to cut post-harvest losses for Nigerian smallholder farmers. Recognised at the <strong>Stanford Global Sustainability Challenge</strong> Global Finale in Munich, April 2026.</p>
+      <p>Beyond engineering, I freelance in <strong>architectural and structural design</strong> (AutoCAD, Revit, 3ds Max, SketchUp), practise <strong>lifestyle photography</strong>, and serve as Program Officer at <strong>CleanNation Foundation</strong>.</p>
+      <div class="roles">
+        <div class="rc"><div class="ri">⚡</div><div class="rt">ECOSYNERGY — Team Lead</div><div class="rs">Inventor of HybriDry · Clean agri-tech</div></div>
+        <div class="rc"><div class="ri">🌿</div><div class="rt">CleanNation Foundation</div><div class="rs">Program Officer · Civic &amp; community</div></div>
+        <div class="rc"><div class="ri">✏️</div><div class="rt">Freelance Design</div><div class="rs">Architectural &amp; structural drafting</div></div>
+        <div class="rc"><div class="ri">📷</div><div class="rt">Lifestyle Photographer</div><div class="rs">Visual storytelling · Photoshop</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="dv"/>
+
+<!-- HYBRIDRY -->
+<section id="hybridry">
+  <div class="hyd-g">
+    <div class="rvl">
+      <p class="stag">Flagship Innovation</p>
+      <h2 class="stitle">HybriDry —<br>Powering<br>Food Security</h2>
+      <p class="ssub">An Arduino-automated crop drying system combining solar thermal energy and biogas — giving smallholder farmers reliable, 24/7 drying independent of weather or grid.</p>
+      <div class="award">🏆 &nbsp;Stanford Global Sustainability Challenge Finalist · Munich 2026</div>
+      <div class="hyd-feats">
+        <div class="hf"><div class="hfi">☀️</div><div class="hfc"><h4>Solar-Biogas Hybrid Energy</h4><p>Dual energy source guarantees continuous drying through cloudy days and nights — zero grid dependency for off-grid rural farmers.</p></div></div>
+        <div class="hf"><div class="hfi">⚡</div><div class="hfc"><h4>Arduino Automation</h4><p>Smart sensor array manages temperature and airflow automatically — consistent optimal drying with minimal human labour input.</p></div></div>
+        <div class="hf"><div class="hfi">🌱</div><div class="hfc"><h4>Smallholder-First Design</h4><p>Designed for affordability, local materials, and ease of use by farmers with no technical background. Open-source firmware on GitHub.</p></div></div>
+      </div>
+    </div>
+    <div class="hyd-m rvr">
+      <div class="mb"><div class="mv">40–50%</div><div class="ml">Post-harvest losses by smallholder farmers in sub-Saharan Africa — what HybriDry is engineered to reduce</div></div>
+      <div class="mr">
+        <div class="ms"><div class="mv">2-in-1</div><div class="ml">Energy sources: Solar + Biogas</div></div>
+        <div class="ms"><div class="mv">24/7</div><div class="ml">Round-the-clock drying capability</div></div>
+      </div>
+      <div class="sdgw"><p>UN SDGs Championed</p><div class="sdgbs"><span class="sdgb">SDG 7 — Clean Energy</span><span class="sdgb">SDG 9 — Industry &amp; Innovation</span><span class="sdgb">SDG 12 — Responsible Production</span><span class="sdgb">SDG 13 — Climate Action</span></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="dv"/>
+
+<!-- ENGINEERING -->
+<section id="engineering">
+  <div class="rv" style="max-width:540px;">
+    <p class="stag">Skills &amp; Practice</p>
+    <h2 class="stitle">Engineering &amp;<br>Design Work</h2>
+    <p class="ssub">A multidisciplinary toolkit shaped by years of real hands-on practice.</p>
+  </div>
+  <div class="eng-g" style="margin-top:3.5rem;">
+    <div class="ec rv">
+      <div class="ei">🏗️</div>
+      <h3>Architectural Design</h3>
+      <p>Freelance structural and architectural drafting for residential and commercial projects. Trained at NT.AA Associates, Ikeja — producing detailed structural models, design drawings, and construction plans for real clients.</p>
+      <div class="et"><span class="tool">AutoCAD</span><span class="tool">Revit</span><span class="tool">3ds Max</span><span class="tool">SketchUp</span><span class="tool">Orion</span></div>
+    </div>
+    <div class="ec rv">
+      <div class="ei">🌿</div>
+      <h3>Agricultural &amp; Bio-Resources Eng.</h3>
+      <p>Core discipline — post-harvest technology, solar drying, biogas integration, renewable energy systems, and agricultural equipment design. Building solutions grounded in real farm realities.</p>
+      <div class="et"><span class="tool">Solar Systems</span><span class="tool">Biogas</span><span class="tool">Post-Harvest Tech</span><span class="tool">Arduino</span><span class="tool">Sensor Integration</span></div>
+    </div>
+    <div class="ec rv">
+      <div class="ei">🔩</div>
+      <h3>Steel Fabrication &amp; Metalworking</h3>
+      <p>Over a decade of fabrication experience — from Yomcash Steel Construction (steel structures) to precision machining at Aadelab Venture (lathe, gear cutting, component fabrication).</p>
+      <div class="et"><span class="tool">Steel Fabrication</span><span class="tool">Lathe Operation</span><span class="tool">Gear Cutting</span><span class="tool">Structural Steel</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="dv"/>
+
+<!-- EXPERIENCE & EDUCATION -->
+<section id="experience">
+  <div class="exp-g">
+    <div class="rvl">
+      <p class="stag">Work History</p>
+      <h2 class="stitle">Experience</h2>
+      <div class="tl" style="margin-top:2.5rem;">
+        <div class="tli">
+          <div class="tll"><div class="tld"></div><div class="tlln"></div></div>
+          <div><div class="tl-d">Mar 2025 – Aug 2026</div><div class="tl-c">NT.AA Associates Limited</div><div class="tl-r">Architectural Intern · Ogba, Ikeja Lagos</div><div class="tl-p">Produced detailed architectural designs and 3D structural models using Revit, AutoCAD, 3ds Max, and SketchUp. Applied digital design tools to create construction plans for real client projects.</div><div class="tl-tt"><span class="tool">Revit</span><span class="tool">AutoCAD</span><span class="tool">3ds Max</span><span class="tool">SketchUp</span></div></div>
+        </div>
+        <div class="tli">
+          <div class="tll"><div class="tld"></div><div class="tlln"></div></div>
+          <div><div class="tl-d">Aug 2023 – Oct 2023</div><div class="tl-c">Aadelab Venture</div><div class="tl-r">Engineering Intern · Alakuko, Lagos</div><div class="tl-p">Hands-on machining experience — lathe operation for precision metalworking, component fabrication, gear cutting techniques, and mechanical manufacturing processes.</div><div class="tl-tt"><span class="tool">Lathe Operation</span><span class="tool">Gear Cutting</span><span class="tool">Fabrication</span></div></div>
+        </div>
+        <div class="tli">
+          <div class="tll"><div class="tld g"></div></div>
+          <div><div class="tl-d g">Mar 2010 – Oct 2020</div><div class="tl-c">Yomcash Steel Construction Company</div><div class="tl-r">Apprentice / Assistant · Alagbado</div><div class="tl-p">Fabrication and installation of steel structures. Built a decade-long deep understanding of material properties, structural integrity, and metalworking tools from a foundational age.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rvr">
+      <p class="stag">Academic Background</p>
+      <h2 class="stitle">Education</h2>
+      <div class="edu-cs" style="margin-top:2.5rem;">
+        <div class="edu-c"><div class="edu-y">Expected 2026 · 5th Year</div><div class="edu-t">B.Eng. Agricultural &amp; Bio-Resources Engineering</div><div class="edu-p">Federal University of Agriculture, Abeokuta (FUNAAB) · Ogun State, Nigeria</div></div>
+        <div class="edu-c"><div class="edu-y">2010 – 2016</div><div class="edu-t">Senior Secondary School Certificate (SSCE)</div><div class="edu-p">Agbado Community High School (ACHS) · Alagbado, Ogun State</div></div>
+        <div class="edu-c"><div class="edu-y">2004 – 2010</div><div class="edu-t">Basic School Certificate</div><div class="edu-p">Zion African Church School · Alagbado, Ogun State</div></div>
+        <a href="Adeboye_Oluwagbemiga_CV__1_.pdf" download class="cvbtn">📄 &nbsp;Download Full CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="dv"/>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="rv">
+    <p class="stag">Selected Works</p>
+    <h2 class="stitle">Portfolio</h2>
+    <p class="ssub">A curated showcase of engineering projects, architectural designs, competition work, and creative practice.</p>
+  </div>
+
+  <!-- FILTER BUTTONS -->
+  <div class="pf-filters rv">
+    <button class="pf-btn active" data-filter="all">All Works</button>
+    <button class="pf-btn" data-filter="engineering">Engineering</button>
+    <button class="pf-btn" data-filter="design">Architecture &amp; Design</button>
+    <button class="pf-btn" data-filter="competition">Competitions</button>
+    <button class="pf-btn" data-filter="photography">Photography</button>
+  </div>
+
+  <div class="pf-grid">
+
+    <!-- FEATURED: HYBRIDRY -->
+    <div class="pf-card rv" data-cat="featured engineering">
+      <div class="pf-thumb" style="background:#0a1628;">
+        <img src="hybridry_cad.jpg" alt="HybriDry CAD Model" style="width:100%;height:100%;object-fit:cover;opacity:.92;"/>
+        <div class="pf-thumb-overlay"></div>
+      </div>
+      <div class="pf-hover-arrow">↗</div>
+      <div class="pf-body">
+        <span class="pf-cat-tag">Engineering · Featured Project</span>
+        <div class="pf-title">HybriDry — Solar-Biogas Crop Drying System</div>
+        <div class="pf-desc">Arduino-automated hybrid drying system combining solar thermal and biogas energy for Nigerian smallholder farmers. Reduces post-harvest losses year-round, regardless of weather. Stanford GSC Global Finalist 2026.</div>
+        <div class="pf-tags"><span class="tool">Arduino</span><span class="tool">Solar Energy</span><span class="tool">Biogas</span><span class="tool">Sensor Integration</span><span class="tool">Prototyping</span></div>
+      </div>
+    </div>
+
+    <!-- ECOSYNERGY TEAM -->
+    <div class="pf-card rv" data-cat="competition engineering">
+      <div class="pf-thumb" style="background: linear-gradient(135deg, #0D1426, #1a2a4a);">🌍</div>
+      <div class="pf-hover-arrow">↗</div>
+      <div class="pf-body">
+        <span class="pf-cat-tag" style="color:var(--gold)">Competition · Team Leadership</span>
+        <div class="pf-title">ECOSYNERGY — Team Lead</div>
+        <div class="pf-desc">Led a multidisciplinary team developing clean agri-tech solutions. Pitched at FUNAAB Career Fair (Best Pitch Prototype), AFMGriTech Hackathon 2026, and the Stanford Global Sustainability Challenge.</div>
+        <div class="pf-tags"><span class="tool">Team Leadership</span><span class="tool">Pitching</span><span class="tool">Innovation</span><span class="tool">SDGs</span></div>
+      </div>
+    </div>
+
+    <!-- ARCHITECTURAL DESIGN -->
+    <div class="pf-card rv" data-cat="design">
+      <div class="pf-thumb" style="background:#111827;">
+        <img src="MY_DUPLEX_1.jpg" alt="Duplex Architectural Render" style="width:100%;height:100%;object-fit:cover;opacity:.92;"/>
+        <div class="pf-thumb-overlay"></div>
+      </div>
+      <div class="pf-hover-arrow">↗</div>
+      <div class="pf-body">
+        <span class="pf-cat-tag" style="color:var(--gold)">Architecture · Freelance</span>
+        <div class="pf-title">Architectural &amp; Structural Design Projects</div>
+        <div class="pf-desc">Freelance architectural and structural drafting for residential and commercial clients. Detailed 3D models, construction plans, and structural drawings produced during internship at NT.AA Associates, Ikeja.</div>
+        <div class="pf-tags"><span class="tool">AutoCAD</span><span class="tool">Revit</span><span class="tool">3ds Max</span><span class="tool">SketchUp</span><span class="tool">Orion</span></div>
+      </div>
+    </div>
+
+    <!-- STANFORD GSC -->
+    <div class="pf-card rv" data-cat="competition">
+      <div class="pf-thumb" style="background:#1a1206;">
+        <img src="FSF_FUNAAB_Rendering.png" alt="Foursquare Fellowship FUNAAB Rendering" style="width:100%;height:100%;object-fit:cover;opacity:.88;"/>
+        <div class="pf-thumb-overlay"></div>
+      </div>
+      <div class="pf-hover-arrow">↗</div>
+      <div class="pf-body">
+        <span class="pf-cat-tag" style="color:var(--gold)">Competition · International</span>
+        <div class="pf-title">Stanford GSC Global Finale — Munich 2026</div>
+        <div class="pf-desc">Selected as a Global Finalist for the Stanford Global Sustainability Challenge. Representing ECOSYNERGY with HybriDry at the Global Finale in Munich, Germany, April 29–30, 2026.</div>
+        <div class="pf-tags"><span class="tool">Stanford GSC</span><span class="tool">Munich 2026</span><span class="tool">Sustainability</span><span class="tool">Global Stage</span></div>
+      </div>
+    </div>
+
+    <!-- GITHUB / OPEN SOURCE -->
+    <div class="pf-card rv" data-cat="engineering">
+      <div class="pf-thumb" style="background: linear-gradient(135deg, #0d1117, #161b22);">🐙</div>
+      <div class="pf-hover-arrow">↗</div>
+      <div class="pf-body">
+        <span class="pf-cat-tag">Engineering · Open Source</span>
+        <div class="pf-title">HybriDry GitHub Repository</div>
+        <div class="pf-desc">Open-source Arduino firmware, sensor calibration scripts, and full technical documentation for HybriDry — built and maintained entirely from a mobile device. README, schematic guides, and contribution docs included.</div>
+        <div class="pf-tags"><span class="tool">GitHub</span><span class="tool">Arduino Firmware</span><span class="tool">Documentation</span><span class="tool">Open Source</span></div>
+      </div>
+    </div>
+
+    <!-- DIGITAL SKILLS PROGRAM -->
+    <div class="pf-card rv" data-cat="competition">
+      <div class="pf-thumb" style="background: linear-gradient(135deg, #0D1426, #192847);">💻</div>
+      <div class="pf-hover-arrow">↗</div>
+      <div class="pf-body">
+        <span class="pf-cat-tag" style="color:var(--gold)">Community · Program</span>
+        <div class="pf-title">DSA 2.0 Digital Skills Program</div>
+        <div class="pf-desc">Led a three-day intensive digital skills program empowering participants with practical tech knowledge. Coordinated group communications, training materials, and sessions from start to finish.</div>
+        <div class="pf-tags"><span class="tool">Program Design</span><span class="tool">Digital Skills</span><span class="tool">Community</span><span class="tool">Leadership</span></div>
+      </div>
+    </div>
+
+    <!-- PHOTOGRAPHY PORTFOLIO -->
+    <div class="pf-card rv" data-cat="photography">
+      <div class="pf-thumb" style="background:#1a1226;">
+        <img src="funmi_1.webp" alt="Lifestyle Photography" style="width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.9;"/>
+        <div class="pf-thumb-overlay"></div>
+      </div>
+      <div class="pf-hover-arrow">↗</div>
+      <div class="pf-body">
+        <span class="pf-cat-tag" style="color:#C084FC">Photography · Lifestyle</span>
+        <div class="pf-title">Lifestyle &amp; Agricultural Photography</div>
+        <div class="pf-desc">Documenting everyday Nigerian life, agricultural labour, and nature through an authentic lens. Applied to animal welfare advocacy and food security storytelling. Post-processed in Adobe Photoshop.</div>
+        <div class="pf-tags"><span class="tool">Lifestyle</span><span class="tool">Agriculture</span><span class="tool">Documentary</span><span class="tool">Photoshop</span></div>
+      </div>
+    </div>
+
+    <!-- AUTOCAD TRAINING -->
+    <div class="pf-card rv" data-cat="design">
+      <div class="pf-thumb" style="background:#111D35;">
+        <img src="autocad_plan.jpg" alt="AutoCAD Floor Plan" style="width:100%;height:100%;object-fit:cover;opacity:.92;"/>
+        <div class="pf-thumb-overlay"></div>
+      </div>
+      <div class="pf-hover-arrow">↗</div>
+      <div class="pf-body">
+        <span class="pf-cat-tag" style="color:var(--gold)">Design · Teaching</span>
+        <div class="pf-title">AutoCAD Training — NIAESB FUNAAB</div>
+        <div class="pf-desc">Delivered a two-day AutoCAD training workshop for NIAESB FUNAAB students in December 2025. Designed curriculum, teaching materials, and practical exercises from scratch. Documented the experience on LinkedIn.</div>
+        <div class="pf-tags"><span class="tool">AutoCAD</span><span class="tool">Training</span><span class="tool">NIAESB</span><span class="tool">FUNAAB</span></div>
+      </div>
+    </div>
+
+    <!-- CLEAN NATION -->
+    <div class="pf-card rv" data-cat="competition">
+      <div class="pf-thumb" style="background: linear-gradient(135deg, #0f1f0f, #1a2e1a);">🌿</div>
+      <div class="pf-hover-arrow">↗</div>
+      <div class="pf-body">
+        <span class="pf-cat-tag" style="color:var(--gold)">Community · NGO</span>
+        <div class="pf-title">CleanNation Foundation — Program Officer</div>
+        <div class="pf-desc">Driving civic and community programming at CleanNation Foundation, aligned with clean energy adoption and environmental sustainability goals across Nigeria.</div>
+        <div class="pf-tags"><span class="tool">Program Management</span><span class="tool">Clean Energy</span><span class="tool">NGO</span><span class="tool">Sustainability</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="dv"/>
+
+<!-- PHOTOGRAPHY -->
+<section id="photography">
+  <div class="photo-g">
+    <div class="rvl">
+      <p class="stag">Creative Practice</p>
+      <h2 class="stitle">Lifestyle<br>Photography</h2>
+      <div class="photo-copy">
+        <p>I tell stories through a lens — capturing authentic moments of everyday Nigerian life, nature, and the quiet dignity of agricultural work.</p>
+        <p>With direct access to my family's farm, I'm drawn to the intersection of <strong>human labour and the natural world</strong> — a space where engineering solutions must ultimately earn their place in real lives.</p>
+        <p>Photography feeds my advocacy work, giving visual language to abstract challenges like food insecurity and climate impact across West Africa.</p>
+      </div>
+      <div class="chips" style="margin-top:1.5rem;">
+        <span class="chip">Lifestyle</span><span class="chip">Nature &amp; Agriculture</span><span class="chip">Documentary</span><span class="chip">Adobe Photoshop</span><span class="chip">Video Editing</span><span class="chip">Animal Welfare</span>
+      </div>
+    </div>
+    <div class="pg rvr">
+      <div class="pt t" style="background:#111D35;overflow:hidden;">
+        <img src="kay_16x9.webp" alt="Lifestyle portrait" style="width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .4s;"/>
+      </div>
+      <div class="pt" style="background:#0D1426;overflow:hidden;">
+        <img src="Naoh_mary.jpg" alt="Graduation portrait" style="width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .4s;"/>
+      </div>
+      <div class="pt" style="background:#111827;overflow:hidden;">
+        <img src="Temitayo_2n.webp" alt="Portrait photography" style="width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .4s;"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="dv"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="ci rv">
+    <p class="stag" style="justify-content:center;">Let's Connect</p>
+    <h2 class="stitle" style="text-align:center;margin-bottom:.75rem;">Open to collaboration,<br>conversation &amp; opportunity</h2>
+    <p class="ssub" style="text-align:center;margin:0 auto 2.5rem;">Whether you're a researcher, investor, NGO partner, or fellow creative — I'd love to connect.</p>
+    <a href="/cdn-cgi/l/email-protection#523633243b363d3e2725333530373f3b353312353f333b3e7c313d3f" class="c-em"><span class="__cf_email__" data-cfemail="dfbbbea9b6bbb0b3aaa8beb8bdbab2b6b8be9fb8b2beb6b3f1bcb0b2">[email&#160;protected]</span></a>
+    <div class="c-links">
+      <a href="/cdn-cgi/l/email-protection#85e1e4f3ece1eae9f0f2e4e2e7e0e8ece2e4c5e2e8e4ece9abe6eae8" class="c-lk">✉️ &nbsp;Email</a>
+      <a href="https://www.linkedin.com/in/adeboye-oluwagbemiga-38700320a" target="_blank" class="c-lk">💼 &nbsp;LinkedIn</a>
+      <a href="https://github.com/gbemiga" target="_blank" class="c-lk">🐙 &nbsp;GitHub</a>
+      <a href="tel:+2349151030205" class="c-lk">📞 &nbsp;+234 915 103 0205</a>
+    </div>
+    <p class="c-note">Based in Abeokuta, Nigeria &nbsp;·&nbsp; Open to global collaboration &amp; remote opportunities</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">AOK<span>.</span></div>
+  <div class="fr">Adeboye Oluwagbemiga Kolawole · Engineer · Inventor · Creator · © 2026</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Custom cursor
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cur.style.left=mx+'px'; cur.style.top=my+'px';
+  });
+  (function animR() {
+    rx+=(mx-rx)*.11; ry+=(my-ry)*.11;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animR);
+  })();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cur.style.transform='translate(-50%,-50%) scale(2.2)'; ring.style.transform='translate(-50%,-50%) scale(1.6)'; ring.style.borderColor='rgba(0,229,200,.6)'; });
+    el.addEventListener('mouseleave',()=>{ cur.style.transform='translate(-50%,-50%) scale(1)'; ring.style.transform='translate(-50%,-50%) scale(1)'; ring.style.borderColor='rgba(0,229,200,.35)'; });
+  });
+
+  // Portfolio filter
+  document.querySelectorAll('.pf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.pf-card').forEach(card => {
+        const cats = card.dataset.cat || '';
+        if (filter === 'all' || cats.includes(filter)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ setTimeout(()=>e.
